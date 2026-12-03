@@ -6,10 +6,10 @@ nodeDriver:
   active: true
   addCloudCredential: true
   builtin: false
-  checksum: "67584af3b2a8b73d2ad678bb4f528d33f0167b6494412adec8b02952ee52d709"
-  url: "https://github.com/gorizond/docker-machine-driver-nebius/releases/download/v0.1.0/docker-machine-driver-nebius_v0.1.0_linux_amd64.tar.gz"
+  checksum: "873fe995dba4a22e3ab795d01c6e6223d0a551895265191e105f990f258fdde2"
+  url: "https://github.com/gorizond/docker-machine-driver-nebius/releases/download/v0.1.1/docker-machine-driver-nebius_v0.1.1_linux_amd64.tar.gz"
   externalId: ""
-  versionOverride: 0.1.0
+  versionOverride: 0.1.1
   publicCredentialFields: projectId,apiEndpoint
   privateCredentialFields: saId,publicKeyId,privateKey
   optionalCredentialFields: projectId,apiEndpoint
