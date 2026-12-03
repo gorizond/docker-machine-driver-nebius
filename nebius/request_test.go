@@ -61,6 +61,9 @@ func TestCreateRequestSpec(t *testing.T) {
 	if spec.GetPreemptible().GetOnPreemption() != computepb.PreemptibleSpec_STOP {
 		t.Errorf("preemptible policy = %v", spec.GetPreemptible())
 	}
+	if spec.GetRecoveryPolicy() != computepb.InstanceRecoveryPolicy_FAIL {
+		t.Errorf("recovery policy = %v, want FAIL", spec.GetRecoveryPolicy())
+	}
 	if spec.GetFollowsSpotPrice() == nil {
 		t.Error("preemptible instance must follow the spot price")
 	}
