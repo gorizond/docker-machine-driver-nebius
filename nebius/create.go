@@ -152,9 +152,9 @@ func (d *Driver) createInstance(ctx context.Context, api nebiusAPI, name string,
 	return instance, nil
 }
 
-// createInstanceRequest builds the gosdk create request. recoveryPolicy is
-// intentionally not set (API default); preemptible VMs follow the spot price
-// with onPreemption=STOP.
+// createInstanceRequest builds the gosdk create request. Preemptible VMs
+// require recovery policy FAIL (the API default RECOVER is rejected), stop on
+// preemption and follow the spot price.
 func (d *Driver) createInstanceRequest(name, cloudInit string) *computepb.CreateInstanceRequest {
 	nic := &computepb.NetworkInterfaceSpec{
 		Name:      "eth0",
@@ -201,6 +201,8 @@ func (d *Driver) createInstanceRequest(name, cloudInit string) *computepb.Create
 		Hostname:          name,
 	}
 	if d.Preemptible {
+		// Preemptible instances only support recovery policy FAIL; RECOVER is invalid.
+		spec.RecoveryPolicy = computepb.InstanceRecoveryPolicy_FAIL
 		spec.Preemptible = &computepb.PreemptibleSpec{OnPreemption: computepb.PreemptibleSpec_STOP}
 		spec.PricingModel = &computepb.InstanceSpec_FollowsSpotPrice{
 			FollowsSpotPrice: &computepb.FollowsSpotPriceSpec{},
